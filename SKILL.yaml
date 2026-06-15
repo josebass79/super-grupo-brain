@@ -1,0 +1,559 @@
+---
+name: super-grupo-brain
+description: >
+  Use when building AI agents, creating MCP servers, designing RAG systems,
+  coordinating subagents, optimizing prompts, deploying AI-powered workflows,
+  or architecting any multi-agent automation for BLUE PINE TX MEDIA projects.
+  Covers agent architecture patterns (ReAct, Plan-Execute, Reflexion, Tool-Use),
+  MCP server development (TypeScript & Python FastMCP), RAG pipeline construction,
+  subagent coordination with spec/quality review gates, parallel agent dispatch,
+  batch execution with checkpoints, prompt engineering, ML integration, skill
+  packaging, backend infrastructure (SQLite/CGI-bin), and agent deployment &
+  monitoring. Also covers Perplexity Computer's 400+ service integrations and
+  scheduled monitoring agent patterns.
+license: MIT
+metadata:
+  author: josebas79
+  version: '1.0'
+  skill_name: super-grupo-brain
+  profile: BLUE PINE TX MEDIA - JOSE PESCADO
+  created: '2026-06-15'
+  agents:
+    - main_agent
+    - general_purpose
+    - project_agent
+    - research_agent
+    - code_agent
+    - orchestrator_agent
+
+sections:
+  - title: Gap Analysis Table
+    id: gap-analysis-table
+    summary: Maps each capability domain to its source skill, coverage level, and gaps filled.
+
+  - title: Agent Architecture & Design Patterns
+    id: agent-architecture
+    patterns:
+      - name: ReAct (Reason + Act)
+        use_for: Open-ended research, customer support, tool-use agents
+        description: Interleaves reasoning traces with actions and observations in a single thread.
+      - name: Plan-and-Execute
+        use_for: Complex multi-step workflows, code generation, structured report creation
+        description: Planner generates a complete task list; executor agents complete each step.
+      - name: Reflexion
+        use_for: Code debugging, essay writing, self-critique tasks
+        description: After each attempt, agent evaluates its own output and retries with reflection.
+      - name: Tool-Use (Function Calling)
+        use_for: API integrations, data retrieval, modern LLM APIs with native tool calling
+        description: Native LLM feature, lower latency, less prompt engineering.
+    architecture_selection_guide:
+      - goal: Open-ended research
+        pattern: ReAct
+        reason: Flexible, self-correcting, handles unknown paths
+      - goal: Multi-step report generation
+        pattern: Plan-Execute
+        reason: Predictable, auditable, checkpointable
+      - goal: Code writing / debugging
+        pattern: Reflexion
+        reason: Self-critique loop improves quality over iterations
+      - goal: API integration / tool calling
+        pattern: Tool-Use
+        reason: Native LLM feature, lower latency, less prompt engineering
+      - goal: Customer support bot
+        pattern: ReAct + Tool-Use
+        reason: Hybrid structured tools with flexible reasoning
+      - goal: Batch data processing
+        pattern: Plan-Execute with parallel dispatch
+        reason: Speed via parallelism, structured output
+      - goal: Creative tasks (writing, design)
+        pattern: Reflexion
+        reason: Quality improves with each self-critique cycle
+    multi_agent_topologies:
+      - name: Hub-and-Spoke (Orchestrator + Specialists)
+        use_for: Complex tasks needing specialized expertise per sub-domain
+      - name: Pipeline (Assembly Line)
+        use_for: ETL, document processing, multi-stage generation tasks
+      - name: Competitive / Debate
+        use_for: Decisions requiring multiple perspectives, factual verification
+      - name: Peer Network (Gossip/Consensus)
+        use_for: Simulation, emergent behavior research, distributed problem solving
+
+  - title: MCP Server Development
+    id: mcp-server-development
+    four_phase_process:
+      - phase: 1 - Research & Planning
+        steps:
+          - Fetch MCP spec from modelcontextprotocol.io
+          - Study the target API documentation (auth, rate limits, endpoints)
+          - Decide TypeScript (recommended) or Python (FastMCP)
+          - List all tools prioritizing comprehensive API coverage
+      - phase: 2 - Implementation
+        steps:
+          - Implement TypeScript or Python server from template
+      - phase: 3 - Review & Test
+        steps:
+          - Use MCP Inspector for validation
+      - phase: 4 - Create Evaluations
+        steps:
+          - Write 10 read-only, complex, verifiable evaluation questions
+    tool_design_checklist:
+      - Tool name uses service_verb_noun convention
+      - Description is a single sentence, action-oriented
+      - All input fields have description populated
+      - Required vs optional fields correctly marked
+      - Numeric fields have min/max constraints
+      - Enum fields use z.enum()/Literal instead of free strings
+      - Annotations set (readOnlyHint, destructiveHint, idempotentHint)
+      - Error messages suggest a remediation action
+      - Pagination supported for list endpoints
+      - structuredContent returned alongside text content
+      - Build compiles without errors
+      - Tested with MCP Inspector
+
+  - title: RAG System Construction
+    id: rag-system-construction
+    pipeline:
+      ingestion:
+        - Documents
+        - Loader
+        - Chunker
+        - Embedder
+        - Vector Store + Metadata Store
+      query:
+        - Query Embed (optional HyDE)
+        - Vector Search with Metadata Filter
+        - Reranker
+        - Context Format
+        - LLM
+    chunking_strategies:
+      - strategy: Fixed-size
+        chunk_size: 500-1000 tokens
+        overlap: 50-100 tokens
+        best_for: General text, unknown structure
+      - strategy: Sentence
+        chunk_size: 3-5 sentences
+        overlap: 1 sentence
+        best_for: News articles, documentation
+      - strategy: Semantic
+        chunk_size: Variable
+        overlap: Meaning-based
+        best_for: Research papers, books
+      - strategy: Recursive
+        chunk_size: Hierarchical
+        overlap: Parent-child
+        best_for: Long documents with headers
+    vector_database_selection:
+      - db: Pinecone
+        hosting: Managed cloud
+        scale: High
+        best_for: Production, zero-ops
+      - db: Qdrant
+        hosting: Self-hosted / cloud
+        scale: High
+        best_for: Performance-critical
+      - db: Weaviate
+        hosting: Both
+        scale: High
+        best_for: Hybrid (keyword + vector)
+      - db: Chroma
+        hosting: Self-hosted
+        scale: Medium
+        best_for: Local dev / prototyping
+      - db: pgvector
+        hosting: Self-hosted (Postgres)
+        scale: Medium
+        best_for: Existing Postgres stacks
+    rag_evaluation_metrics:
+      - metric: Context Relevance
+        target: "> 0.80"
+      - metric: Answer Faithfulness
+        target: "> 0.90"
+      - metric: Retrieval Precision@5
+        target: "> 0.70"
+      - metric: Context Coverage
+        target: "> 0.85"
+      - metric: End-to-end Accuracy
+        target: "> 0.80"
+
+  - title: Subagent Coordination
+    id: subagent-coordination
+    process_flow:
+      - Read plan, extract all tasks, create TodoList
+      - "FOR EACH TASK: Dispatch Implementer subagent with full context"
+      - Dispatch Spec Compliance Reviewer (checks MISSING, EXTRA, WRONG)
+      - Dispatch Code Quality Reviewer ONLY after spec review passes
+      - After all tasks dispatch Final Code Reviewer
+      - Use finishing-a-development-branch workflow
+    red_flags:
+      - Start code quality review before spec compliance passes
+      - Dispatch multiple implementer subagents in parallel on same codebase
+      - Let subagent read plan files (provide full task text instead)
+      - Accept near-enough spec compliance
+      - Skip re-review after fixes
+      - Skip scene-setting context in subagent prompts
+
+  - title: Execution Planning & Verification
+    id: execution-planning
+    parallel_dispatch_decision_tree:
+      - condition: Multiple independent tasks?
+        yes_path:
+          - condition: Can they write to the same files/resources?
+            yes: Sequential agents (avoid conflict)
+            no: Parallel dispatch OK
+        no_path: Single agent investigates all
+    batch_execution_process:
+      - Load & Review the plan; raise concerns before starting
+      - Create TodoList from all tasks
+      - Execute batch (default 3 tasks per batch)
+      - Checkpoint Report after each batch; wait for approval
+      - Repeat until all tasks complete
+      - Run finishing-a-development-branch workflow
+      - "STOP IMMEDIATELY if: blocker, repeated verification failure, or ambiguity"
+    verification_levels:
+      smoke:
+        - Application starts without errors
+        - All previously-passing tests still pass
+        - No new lint errors
+      functional:
+        - New unit tests written and passing
+        - Integration tests pass against staging
+        - Edge cases tested (null, empty, boundary)
+      acceptance:
+        - Feature works end-to-end as specified
+        - Performance within targets (latency, throughput)
+        - Security review passed
+        - Documentation updated
+
+  - title: Prompt Engineering & Optimization
+    id: prompt-engineering
+    core_patterns:
+      - pattern: Zero-shot
+        when: Simple, well-defined tasks
+        token_cost: Lowest
+        quality_gain: Baseline
+      - pattern: Few-shot (3-5 examples)
+        when: Complex tasks, consistent format needed
+        token_cost: Medium
+        quality_gain: High
+      - pattern: Chain-of-Thought (CoT)
+        when: Reasoning, math, multi-step logic
+        token_cost: Medium
+        quality_gain: High
+      - pattern: Role Prompting
+        when: Domain expertise, specific perspective
+        token_cost: Low
+        quality_gain: Medium
+      - pattern: Structured Output
+        when: Need parseable JSON/XML
+        token_cost: Low
+        quality_gain: High (reliability)
+      - pattern: Tree-of-Thought
+        when: Complex problem solving, backtracking
+        token_cost: High
+        quality_gain: Very High
+      - pattern: Meta-prompting
+        when: Generating/optimizing other prompts
+        token_cost: High
+        quality_gain: Very High
+      - pattern: Self-consistency
+        when: High-stakes decisions (majority vote)
+        token_cost: Very High
+        quality_gain: High
+    optimization_workflow:
+      - Baseline (capture token count, clarity score, issues)
+      - Identify Problems and apply fix patterns
+      - Apply Optimizations
+      - Compare optimized vs baseline
+      - A/B Test (accept only if quality up AND cost <= 1.2x baseline)
+    few_shot_checklist:
+      - 3-5 examples (more = diminishing returns + token cost)
+      - Covers simple case, edge case, complex case, negative case
+      - Consistent format across all examples
+      - Output format matches expected production output exactly
+      - Examples do NOT appear in test set
+      - Ordered simple to complex (progressive difficulty)
+
+  - title: ML Integration for Agents
+    id: ml-integration
+    llm_providers:
+      - provider: AnthropicProvider
+        default_model: claude-opus-4-5
+        retry: "3 attempts, exponential backoff"
+      - provider: OpenAIProvider
+        default_model: gpt-4o-mini
+        retry: "3 attempts, exponential backoff"
+      - provider: FallbackProvider
+        description: Try primary; fall back to secondary on failure
+    pricing_per_1k_tokens:
+      claude-opus-4-5:
+        input: 0.015
+        output: 0.075
+      claude-haiku-3:
+        input: 0.00025
+        output: 0.00125
+      gpt-4o:
+        input: 0.005
+        output: 0.015
+      gpt-4o-mini:
+        input: 0.00015
+        output: 0.0006
+    serving_strategy_selection:
+      - strategy: FastAPI + Uvicorn
+        latency: Low
+        throughput: Medium
+        use_case: REST agent APIs, single-model
+      - strategy: Ray Serve
+        latency: Medium
+        throughput: Very High
+        use_case: Multi-model pipelines, scaling
+      - strategy: Triton Inference
+        latency: Very Low
+        throughput: Very High
+        use_case: GPU batch inference
+      - strategy: Serverless (Lambda/Cloud Run)
+        latency: Cold-start medium
+        throughput: Auto-scale
+        use_case: Bursty agent tasks
+      - strategy: Streaming (SSE/WebSocket)
+        latency: Apparent Low
+        throughput: Medium
+        use_case: Conversational agents
+
+  - title: Skill & Capability Creation
+    id: skill-creation
+    skill_md_format:
+      required_frontmatter:
+        - name
+        - description
+        - license
+        - metadata.author
+        - metadata.version
+      required_sections:
+        - When to Use
+        - Core Concepts
+        - Step-by-Step Process
+        - Examples
+        - Common Mistakes
+    validation_command: "cd /home/user/workspace && uvx --from skills-ref agentskills validate <skill-name>"
+    quality_checklist:
+      - First line of SKILL.md is exactly ---
+      - All required YAML fields present
+      - version is quoted ('1.0' not 1.0)
+      - Description tells agent WHEN to load the skill
+      - "## When to Use section with clear positive AND negative cases"
+      - At least one working code example
+      - Common mistakes / red flags section
+      - Validation passes
+    packaging_structure:
+      - "SKILL.md         <- Main skill file (required)"
+      - "README.md        <- Human-readable docs (optional)"
+      - "examples/        <- basic.md, advanced.md"
+      - "templates/       <- prompt_template.md, config.yaml"
+      - "scripts/         <- validate.py"
+
+  - title: Backend Infrastructure for Agents
+    id: backend-infrastructure
+    agent_memory_persistence:
+      technology: SQLite via CGI-bin
+      tables:
+        - sessions
+        - messages
+        - facts
+      production_upgrade: PostgreSQL / Redis
+    communication_patterns:
+      - pattern: Agent Memory (SQLite/CGI-bin)
+        endpoints:
+          - "POST /sessions"
+          - "POST /messages"
+          - "GET /messages"
+          - "PUT /facts"
+          - "GET /facts"
+      - pattern: Webhook Receiver
+        description: Receives external events and queues for agent processing
+        security: HMAC-SHA256 signature verification
+      - pattern: Agent-to-Agent Message Bus
+        description: Pub/sub message bus for multi-agent coordination
+        endpoints:
+          - "POST /publish"
+          - "POST /subscribe"
+          - "GET /poll"
+
+  - title: Agent Deployment & Monitoring
+    id: deployment-monitoring
+    deployment_checklist:
+      infrastructure:
+        - "Health check: GET /health -> {status: ok}"
+        - Graceful shutdown handles in-flight requests
+        - Rate limiting configured
+        - Request timeouts set
+        - Retry logic with exponential backoff
+        - Circuit breaker prevents cascade failures
+      observability:
+        - Structured logging (JSON) with correlation IDs
+        - Trace propagation across agent calls
+        - Metrics exported (requests, latency, error rate, token usage, cost)
+        - Alerts configured for critical thresholds
+      security:
+        - API keys in environment variables, never in code
+        - Input sanitization (prompt injection defense)
+        - Output filtering for PII / sensitive data
+        - Rate limits per user/tenant
+        - Audit log of all tool executions
+      cost_controls:
+        - Per-request token budget enforced
+        - Daily/monthly spend limits with alerting
+        - Model fallback chain configured
+    agent_alert_thresholds:
+      p95_latency_ms:
+        warning: 2000
+        critical: 5000
+      error_rate_pct:
+        warning: 1.0
+        critical: 5.0
+      cost_per_query_usd:
+        warning: 0.05
+        critical: 0.20
+      tool_failure_rate:
+        warning: 0.05
+        critical: 0.15
+      token_overflow_rate:
+        warning: 0.02
+        critical: 0.10
+    scaling_strategies:
+      - level: Single user
+        approach: Single process, local SQLite
+        infrastructure: Dev machine or single VM
+      - level: "Small team (< 50 users)"
+        approach: Multi-worker Uvicorn, shared PostgreSQL
+        infrastructure: Single server, 4-8 CPU
+      - level: "Medium (50-500 users)"
+        approach: Horizontal pod autoscaling, Redis cache
+        infrastructure: Kubernetes, load balancer
+      - level: "Large (500+ users)"
+        approach: Async task queue (Celery/Arq), vector DB cluster
+        infrastructure: Multi-region, CDN
+      - level: Enterprise
+        approach: Dedicated LLM endpoints, tenant isolation, SOC2
+        infrastructure: Managed cloud
+
+  - title: Unique Perplexity Computer Capabilities
+    id: perplexity-capabilities
+    integration_categories:
+      - category: Communication
+        examples: [Gmail, Slack, Teams, Discord, Outlook]
+      - category: Project management
+        examples: [GitHub, Jira, Linear, Asana, Notion]
+      - category: CRM/Sales
+        examples: [Salesforce, HubSpot, Pipedrive]
+      - category: Data/Analytics
+        examples: [Google Sheets, Airtable, BigQuery]
+      - category: Storage
+        examples: [Google Drive, Dropbox, S3]
+      - category: Calendar
+        examples: [Google Calendar, Outlook Calendar]
+      - category: Social
+        examples: [Twitter/X, LinkedIn]
+      - category: Payments
+        examples: [Stripe]
+      - category: Databases
+        examples: [PostgreSQL, MySQL, MongoDB]
+    discovery_pattern:
+      - "1. list_external_tools(queries=[...]) -> Returns connected tools with source_id and status"
+      - "2. describe_external_tools(source_id, tool_names) -> Returns full JSON schema"
+      - "3. call_external_tool(tool_name, source_id, arguments) -> Executes against live service"
+    scheduled_monitoring_use_cases:
+      - Price monitoring (daily, alert on changes)
+      - Brand mention tracking (weekly digest)
+      - Performance monitoring (alert on regressions)
+      - Data drift detection (trigger retraining)
+    live_deployment_checklist:
+      - index.html contains the agent chat interface
+      - "cgi-bin/agent_memory.py handles session/message persistence"
+      - "cgi-bin/agent_api.py proxies LLM calls (keeps API key server-side)"
+      - All CGI scripts marked executable (chmod +x cgi-bin/*.py)
+      - Client JavaScript uses __CGI_BIN__ as base URL
+      - CORS handled by CGI proxy layer
+      - Deployed with deploy_website tool
+
+appendix:
+  quick_reference:
+    - situation: Build an agent from scratch
+      use: "§2.2 Architecture Patterns (ReAct, Plan-Execute, Reflexion)"
+    - situation: Integrate an external API as an agent tool
+      use: "§3 MCP Server Development"
+    - situation: Agent answers from private documents
+      use: "§4 RAG System Construction"
+    - situation: Multiple tasks that can run independently
+      use: "§5.5 Parallel Agent Dispatch"
+    - situation: Sequential tasks with quality gates
+      use: "§5.1 Subagent-Driven Development"
+    - situation: Implement a written plan
+      use: "§6.3 Batch Execution with Checkpoints"
+    - situation: Inconsistent or low-quality prompt output
+      use: "§7 Prompt Engineering & Optimization"
+    - situation: Swap LLM providers or add cost controls
+      use: "§8.1 LLM Provider Abstraction Layer"
+    - situation: Package a workflow as a reusable skill
+      use: "§9.1 SKILL.md Format Specification"
+    - situation: Persistent agent state across sessions
+      use: "§10.1 Agent Memory Persistence (SQLite/CGI-bin)"
+    - situation: Agents communicating with each other
+      use: "§10.3 Agent Message Bus"
+    - situation: Deploying an agent to production
+      use: "§11 Agent Deployment & Monitoring"
+    - situation: Using Perplexity Computer for agent automation
+      use: "§12 Unique Perplexity Computer Capabilities"
+
+  architecture_decision_records:
+    - id: ADR-001
+      title: ReAct vs. Plan-Execute
+      decision: Use ReAct for open-ended tasks; Plan-Execute for structured workflows.
+      rationale: ReAct handles unknowns gracefully. Plan-Execute gives auditability and checkpointing.
+    - id: ADR-002
+      title: Vector DB Selection for RAG
+      decision: Pinecone for managed production; Chroma for local development.
+      rationale: Pinecone eliminates ops burden. Chroma has zero-setup for dev/test.
+    - id: ADR-003
+      title: MCP Language Choice
+      decision: TypeScript as default; Python (FastMCP) when team is Python-only.
+      rationale: TypeScript SDK has broader client compatibility. Static typing catches tool schema errors.
+    - id: ADR-004
+      title: Subagent Review Order
+      decision: Spec compliance ALWAYS before code quality.
+      rationale: Code quality review on non-compliant code wastes review cycles.
+    - id: ADR-005
+      title: Agent Memory Architecture
+      decision: SQLite via CGI-bin for development; PostgreSQL/Redis for production.
+      rationale: CGI-bin SQLite requires zero infrastructure, deploys with the frontend.
+
+  common_failure_modes:
+    - failure: Context window overflow
+      symptoms: Agent truncates history, loses tool results
+      fix: Implement sliding window memory, summarize old turns
+    - failure: Tool call hallucination
+      symptoms: Agent calls nonexistent tools
+      fix: Enumerate tools explicitly in system prompt; use native tool calling API
+    - failure: Prompt injection
+      symptoms: User input overrides agent instructions
+      fix: "Wrap user input in XML tags: <user_input>{input}</user_input>"
+    - failure: Infinite ReAct loop
+      symptoms: Agent never reaches Final Answer
+      fix: Add explicit iteration counter; add fallback after N steps
+    - failure: Parallel agent conflicts
+      symptoms: Two agents edit same file
+      fix: Map files to agents before dispatch; check check_result_conflicts()
+    - failure: RAG hallucination
+      symptoms: Agent answers outside retrieved context
+      fix: "Add: Only answer from context. Say I don't know if not in context."
+    - failure: Spec creep
+      symptoms: Implementer adds unasked-for features
+      fix: Spec reviewer checks for EXTRA features; reject scope creep explicitly
+    - failure: Cost overrun
+      symptoms: Agent exceeds budget
+      fix: Set max_tokens per request; add total-session token budget
+    - failure: Stale memory
+      symptoms: Agent uses outdated facts
+      fix: Add TTL to fact store; validate facts against current context
+    - failure: MCP tool discovery failure
+      symptoms: Agent cannot find right tool
+      fix: "Use consistent naming: service_verb_noun; add synonyms to description"
